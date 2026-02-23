@@ -1,0 +1,124 @@
+{
+  "config": {
+    "runtime": {
+      "log_level": "ERROR",
+      "cpu_only": true
+    },
+    "processing": {
+      "max_width": 3840,
+      "max_height": 2160,
+      "inference_max_side": 640,
+      "boundary_sample_count": 200,
+      "depth_grid_step": 32,
+      "depth_edge_point_count": 200
+    },
+    "segmentation": {
+      "backend": "stub",
+      "model_selection": 1,
+      "threshold": 0.35,
+      "morph_kernel_size": 5,
+      "morph_iterations": 1,
+      "min_area_ratio": 0.01,
+      "allow_fallback_to_stub": true
+    },
+    "depth": {
+      "backend": "stub",
+      "midas_model_type": "DPT_Hybrid",
+      "allow_fallback_to_stub": true,
+      "force_reload_model": false
+    },
+    "visualization": {
+      "depth_colormap": "viridis"
+    },
+    "output": {
+      "write_json": false,
+      "write_csv": false,
+      "write_overlay_png": false,
+      "write_depth_png": false,
+      "write_3d_html": false
+    }
+  },
+  "results": [
+    {
+      "size": "640x360",
+      "runs": 3,
+      "warmup": 1,
+      "wall_ms_mean": 120.13,
+      "wall_ms_median": 121.21,
+      "wall_ms_p95": 122.86,
+      "pipeline_ms_mean": 120,
+      "pipeline_ms_median": 121,
+      "pipeline_ms_p95": 122.8,
+      "stage_ms_mean": {
+        "visualization": 94.67,
+        "depth_features": 10.0,
+        "boundary_features": 8.33,
+        "segmentation": 4.0,
+        "load_input": 2.0,
+        "depth_estimation": 1.0,
+        "prepare_inference": 0.0,
+        "boundary_remap": 0.0,
+        "depth_remap": 0.0,
+        "depth_resize_to_output": 0.0,
+        "export": 0.0
+      },
+      "slowest_stage": "visualization",
+      "slowest_stage_ms": 94.67,
+      "target_30s_pass": true
+    },
+    {
+      "size": "1280x720",
+      "runs": 3,
+      "warmup": 1,
+      "wall_ms_mean": 152.51,
+      "wall_ms_median": 148.71,
+      "wall_ms_p95": 160.12,
+      "pipeline_ms_mean": 151,
+      "pipeline_ms_median": 147,
+      "pipeline_ms_p95": 158.7,
+      "stage_ms_mean": {
+        "visualization": 101.0,
+        "depth_features": 11.33,
+        "load_input": 9.33,
+        "boundary_features": 8.33,
+        "depth_remap": 7.33,
+        "segmentation": 5.33,
+        "boundary_remap": 3.33,
+        "depth_resize_to_output": 3.33,
+        "depth_estimation": 1.33,
+        "prepare_inference": 0.0,
+        "export": 0.0
+      },
+      "slowest_stage": "visualization",
+      "slowest_stage_ms": 101.0,
+      "target_30s_pass": true
+    },
+    {
+      "size": "1920x1080",
+      "runs": 3,
+      "warmup": 1,
+      "wall_ms_mean": 176.49,
+      "wall_ms_median": 173.91,
+      "wall_ms_p95": 182.7,
+      "pipeline_ms_mean": 174,
+      "pipeline_ms_median": 172,
+      "pipeline_ms_p95": 180.1,
+      "stage_ms_mean": {
+        "visualization": 106.67,
+        "load_input": 18.33,
+        "depth_features": 17.33,
+        "boundary_features": 8.67,
+        "depth_resize_to_output": 6.67,
+        "depth_remap": 6.33,
+        "segmentation": 4.0,
+        "boundary_remap": 3.33,
+        "prepare_inference": 1.33,
+        "depth_estimation": 1.0,
+        "export": 0.0
+      },
+      "slowest_stage": "visualization",
+      "slowest_stage_ms": 106.67,
+      "target_30s_pass": true
+    }
+  ]
+}

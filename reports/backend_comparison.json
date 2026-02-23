@@ -1,0 +1,146 @@
+{
+  "config": {
+    "runtime": {
+      "log_level": "ERROR",
+      "cpu_only": true
+    },
+    "processing": {
+      "max_width": 3840,
+      "max_height": 2160,
+      "inference_max_side": 0,
+      "boundary_sample_count": 200,
+      "depth_grid_step": 32,
+      "depth_edge_point_count": 200
+    },
+    "segmentation": {
+      "backend": "mediapipe",
+      "model_selection": 1,
+      "threshold": 0.35,
+      "morph_kernel_size": 5,
+      "morph_iterations": 1,
+      "min_area_ratio": 0.01,
+      "allow_fallback_to_stub": true
+    },
+    "depth": {
+      "backend": "stub",
+      "midas_model_type": "DPT_Hybrid",
+      "allow_fallback_to_stub": true,
+      "force_reload_model": false
+    },
+    "visualization": {
+      "depth_colormap": "viridis"
+    },
+    "output": {
+      "write_json": false,
+      "write_csv": false,
+      "write_overlay_png": false,
+      "write_depth_png": false,
+      "write_3d_html": false
+    }
+  },
+  "size": "320x180",
+  "results": [
+    {
+      "pair": "stub:stub",
+      "requested_segmentation": "stub",
+      "requested_depth": "stub",
+      "active_segmentation": "stub_threshold_segmenter",
+      "active_depth": "stub_depth_estimator",
+      "runs": 1,
+      "successful_runs": 1,
+      "wall_ms_mean": 132.08,
+      "wall_ms_p95": 132.08,
+      "pipeline_ms_mean": 132,
+      "boundary_points_mean": 200,
+      "depth_points_mean": 260,
+      "fallback_count": 0,
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "pair": "mediapipe:stub",
+      "requested_segmentation": "mediapipe",
+      "requested_depth": "stub",
+      "active_segmentation": "stub_threshold_segmenter",
+      "active_depth": "stub_depth_estimator",
+      "runs": 1,
+      "successful_runs": 1,
+      "wall_ms_mean": 121.52,
+      "wall_ms_p95": 121.52,
+      "pipeline_ms_mean": 122,
+      "boundary_points_mean": 200,
+      "depth_points_mean": 260,
+      "fallback_count": 1,
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "pair": "auto:auto",
+      "requested_segmentation": "auto",
+      "requested_depth": "auto",
+      "active_segmentation": "stub_threshold_segmenter",
+      "active_depth": "midas_DPT_Hybrid",
+      "runs": 1,
+      "successful_runs": 1,
+      "wall_ms_mean": 8002.63,
+      "wall_ms_p95": 8002.63,
+      "pipeline_ms_mean": 8003,
+      "boundary_points_mean": 200,
+      "depth_points_mean": 257,
+      "fallback_count": 1,
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "pair": "stub:midas",
+      "requested_segmentation": "stub",
+      "requested_depth": "midas",
+      "active_segmentation": "stub_threshold_segmenter",
+      "active_depth": "midas_DPT_Hybrid",
+      "runs": 1,
+      "successful_runs": 1,
+      "wall_ms_mean": 1272.32,
+      "wall_ms_p95": 1272.32,
+      "pipeline_ms_mean": 1272,
+      "boundary_points_mean": 200,
+      "depth_points_mean": 257,
+      "fallback_count": 0,
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "pair": "mediapipe:midas",
+      "requested_segmentation": "mediapipe",
+      "requested_depth": "midas",
+      "active_segmentation": "stub_threshold_segmenter",
+      "active_depth": "midas_DPT_Hybrid",
+      "runs": 1,
+      "successful_runs": 1,
+      "wall_ms_mean": 1201.68,
+      "wall_ms_p95": 1201.68,
+      "pipeline_ms_mean": 1202,
+      "boundary_points_mean": 200,
+      "depth_points_mean": 257,
+      "fallback_count": 1,
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "pair": "auto:midas",
+      "requested_segmentation": "auto",
+      "requested_depth": "midas",
+      "active_segmentation": "stub_threshold_segmenter",
+      "active_depth": "midas_DPT_Hybrid",
+      "runs": 1,
+      "successful_runs": 1,
+      "wall_ms_mean": 1265.51,
+      "wall_ms_p95": 1265.51,
+      "pipeline_ms_mean": 1265,
+      "boundary_points_mean": 200,
+      "depth_points_mean": 257,
+      "fallback_count": 1,
+      "status": "ok",
+      "errors": []
+    }
+  ]
+}

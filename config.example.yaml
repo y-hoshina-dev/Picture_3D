@@ -1,0 +1,39 @@
+runtime:
+  log_level: INFO
+  cpu_only: true
+
+processing:
+  max_width: 3840
+  max_height: 2160
+  inference_max_side: 0
+  boundary_sample_count: 200
+  depth_grid_step: 32
+  depth_edge_point_count: 200
+  depth_level_count: 3
+
+segmentation:
+  backend: mediapipe
+  model_selection: 1
+  threshold: 0.35
+  morph_kernel_size: 5
+  morph_iterations: 1
+  min_area_ratio: 0.01
+  allow_fallback_to_stub: true
+
+depth:
+  backend: depthanythingv2
+  midas_model_type: DPT_Hybrid
+  depth_anything_model_id: depth-anything/Depth-Anything-V2-Small-hf
+  allow_fallback_to_stub: true
+  force_reload_model: false
+
+visualization:
+  depth_colormap: viridis
+
+output:
+  write_json: true
+  write_csv: true
+  write_overlay_png: true
+  write_depth_png: true
+  write_depth_raw_npy: true
+  write_3d_html: true
